@@ -109,7 +109,16 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle curTriangle = this;
+    for(int i = 0; i < path.length(); i++) {
+      if(path.charAt(i) == 'l') {
+        curTriangle = curTriangle.left;
+      }
+      else if(path.charAt(i) == 'r') {
+        curTriangle = curTriangle.right;
+      }
+    }
+    return curTriangle.root;
   }
 
   /**
@@ -170,7 +179,8 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
-
+    int size = 1;
+    NumberTriangle[] prevRow = new NumberTriangle[size];
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
@@ -187,6 +197,25 @@ public class NumberTriangle {
       //       right child of one node is the left child of the next node over.
 
       // read the next line
+      String[] row = line.split(" ");
+      if(row.length == 1) {
+        top = new NumberTriangle(Integer.parseInt(row[0]));
+        prevRow[0] = top;
+      }
+      else{
+        size++;
+        NumberTriangle[] newArr = new NumberTriangle[size];
+        NumberTriangle right = null;
+        for(int i = 0; i < prevRow.length; i++) {
+          NumberTriangle left = new NumberTriangle(Integer.parseInt(row[i]));
+          right = new NumberTriangle(Integer.parseInt(row[i+1]));
+          prevRow[i].setLeft(left);
+          prevRow[i].setRight(right);
+          newArr[i] = left;
+        }
+        newArr[size - 1] = right;
+        prevRow = newArr;
+      }
       line = br.readLine();
     }
     br.close();
